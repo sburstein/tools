@@ -38,6 +38,11 @@ BLOCKED_DIRS=(
   # Personal notes & plans — not for public consumption
   "docs"
   "agent-knowledge"
+  # Home / smart-home automation — exposes LAN topology, device IDs, presence/behavior logs
+  "home-agent"
+  "home-hub"
+  "macbook-hub-dashboard"
+  "projects"
   # Claude Code internals
   ".claude"
   # Third-party clones (not your code)
@@ -77,6 +82,9 @@ DANGEROUS_PATTERNS=(
   'ghp_[a-zA-Z0-9]{36}'                       # GitHub PAT
   'sk-[a-zA-Z0-9]{32,}'                       # OpenAI/Anthropic keys
   'xox[bpras]-[a-zA-Z0-9\-]+'                 # Slack tokens
+  # Home / network recon — hardcoded private LAN device tables
+  '["\x27]ip["\x27]\s*:\s*["\x27](192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[01])\.)'  # device table w/ private IP
+  '(192\.168\.[0-9]{1,3}\.[0-9]{1,3}).{0,40}(192\.168\.[0-9]{1,3}\.[0-9]{1,3})'   # 2+ private IPs in one file
 )
 
 DANGEROUS_FILES=(
@@ -96,6 +104,10 @@ DANGEROUS_FILES=(
   "*.keystore"
   "token.json"
   "service-account*.json"
+  # Home automation / personal-activity artifacts
+  "*_config.json"          # tuya_config.json, hue_config.json, etc.
+  "actions.jsonl"          # smart-home / agent activity log (presence + behavior)
+  "*.plist"                # launchd agents — embed home paths + service labels
 )
 
 security_check() {
